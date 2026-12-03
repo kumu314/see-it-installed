@@ -1,7 +1,7 @@
 const path=require('node:path'),{pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH || 'D:/AgentHub/cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const root=require('node:path').resolve(__dirname,'../..');
-const fx=require('D:/CodexOutputs/黑客松/weihua-71-calib-work/fixture.json');
+const fx=require('D:/CodexOutputs/黑客松/demo-71-calib-work/fixture.json');
 const url=pathToFileURL(path.join(root,'scene71-3d/dist/作品71-3d.html')).href;
 const out=[];function chk(n,c,d){out.push({n,p:!!c,d:d===undefined?'':String(d)});}
 (async()=>{

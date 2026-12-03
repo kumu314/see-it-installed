@@ -882,7 +882,7 @@
     });
     ctx.fillStyle = "rgba(255,255,255,0.55)";
     ctx.font = (fs * 0.8) + 'px "Microsoft YaHei", sans-serif';
-    ctx.fillText("卫华 · 场景71 · " + (st && st.photoMode ? "照片安装预览" : "3D 示意预览"), pad * 2, pad + fs);
+    ctx.fillText("实景落位 · " + (st && st.photoMode ? "照片安装预览" : "3D 示意预览"), pad * 2, pad + fs);
     return out.toDataURL("image/png");
   }
 

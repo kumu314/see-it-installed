@@ -472,7 +472,7 @@ body{background:radial-gradient(1200px 800px at 70% -10%,#1a2431 0%,#0c1015 55%,
     '<header class="wh-header">' +
       '<div class="wh-brand">' +
         '<span class="wh-logo">WH</span>' +
-        '<div><div class="wh-title">装好给你看</div>' +
+        '<div><div class="wh-title">实景落位</div>' +
         '<div class="wh-sub">客户现场照片 + 技术方案 → 实景安装效果图</div></div>' +
       '</div>' +
       '<div class="wh-head-actions">' +
@@ -1388,7 +1388,7 @@ body{background:radial-gradient(1200px 800px at 70% -10%,#1a2431 0%,#0c1015 55%,
     var lines = [
       '方案 ' + (cfg ? cfg.id : '-') + ' · ' + (cfg ? cfg.model : ''),
       (cfg ? ('跨度 ' + fmtField('span', cfg.span) + ' · 起重量 ' + fmtField('capacity', cfg.capacity) + ' · 轨高 ' + fmtField('railHeight', cfg.railHeight)) : ''),
-      '沟通示意，非施工依据 · 卫华场景 71' + (photoState === 'ready' ? ' · 照片安装预览' : ' · 示意预览')
+      '沟通示意，非施工依据 · 实景落位' + (photoState === 'ready' ? ' · 照片安装预览' : ' · 示意预览')
     ];
     var bw = 0;
     lines.forEach(function (t) { bw = Math.max(bw, ctx.measureText(t).width); });
@@ -1438,7 +1438,7 @@ body{background:radial-gradient(1200px 800px at 70% -10%,#1a2431 0%,#0c1015 55%,
     var dataURL = null, filename = '';
     var modeName = exportModeName();
     var dateStr = (function () { var d = new Date(); function p(n) { return (n < 10 ? '0' : '') + n; } return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()); })();
-    filename = '卫华场景71_' + modeName + '_' + (cfg ? cfg.id : '-') + '_' + dateStr + '.png';
+    filename = '实景落位_' + modeName + '_' + (cfg ? cfg.id : '-') + '_' + dateStr + '.png';
 
     q('#whExpMeta', modal).innerHTML =
       '<span>模式 <b>' + esc(modeName) + '</b></span>' +

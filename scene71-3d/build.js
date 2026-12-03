@@ -18,11 +18,11 @@ const ROOT = __dirname;
    「模块没接上、页面却画 stub 方块、CI 还全绿」的静默降级。 */
 const STRICT = process.argv.indexOf("--strict") !== -1;
 /* 2D 基座（data/render/ui）位置：仓库内布局优先（scene71-3d/../src）；
-   退回工作区外部布局时，新目录名 see-it-installed 与旧名 weihua-71 都试一遍
-   （2026-11-11 仓库由 weihua-71 改名为 see-it-installed，旧 clone 仍能构建） */
+   退回工作区外部布局时，新目录名 see-it-installed 与旧名 demo-71 都试一遍
+   （2026-11-11 仓库由 demo-71 改名为 see-it-installed，旧 clone 仍能构建） */
 const APP2D_CANDIDATES = [path.join(ROOT, "..", "src"),
   path.join(ROOT, "..", "see-it-installed", "src"),
-  path.join(ROOT, "..", "weihua-71", "src")];
+  path.join(ROOT, "..", "demo-71", "src")];
 const APP2D = APP2D_CANDIDATES.find(p => fs.existsSync(path.join(p, "data.js"))) || APP2D_CANDIDATES[0];
 const tplPath = path.join(ROOT, "template3d.html");
 const threePath = path.join(ROOT, "vendor", "three.min.js");
