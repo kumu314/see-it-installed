@@ -55,7 +55,7 @@
     var enhanced = requestedProduct !== undefined || read(input, "columnSpan") !== undefined || read(input, "columnEnvelope") !== undefined;
     var product = ["bridge", "gantry", "casting", "portal"].indexOf(requestedProduct) >= 0 ? requestedProduct : "bridge";
     var productNames = { bridge: "桥式 · 厂房轨道承托", gantry: "门式 · 落地 A 型支腿", casting: "铸造 · 隔热罩 / 司机室", portal: "门座式 · 四连杆臂架" };
-    /* 上限必须覆盖卫华真实产品线：2000t / 60m 跨度 / 45m 轨高。
+    /* 上限必须覆盖厂商真实产品线：2000t / 60m 跨度 / 45m 轨高。
        原来的 300t/60m/24m 会把 2000t 直接替换成 32t，画出来是台小机器。 */
     var span = value("span", 22.5, 4, 150);
     var capacity = value("capacity", 32, 1, 5000);
