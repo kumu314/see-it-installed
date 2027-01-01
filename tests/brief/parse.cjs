@@ -44,6 +44,13 @@ eq("吨的中文", field(parse("起重量 450 吨"), "capacity"), 450);
 eq("反序 AGV", field(parse("配置 2 台 AGV"), "agv"), 2);
 eq("轨顶标高", field(parse("轨顶标高 45 m"), "railHeight"), 45);
 
+eq("毫米不能按米接受", status(parse("跨度 48mm"), "span"), "missing");
+eq("平方米不是高度", status(parse("轨高 20m²"), "railHeight"), "missing");
+eq("每小时吨数不是起重量", status(parse("起重量 50t/h"), "capacity"), "missing");
+eq("中英文标点不影响单位", field(parse("跨度 48m；额定起重量 50吨。"), "span"), 48);
+eq("范围首尾单位不一致时不采用", status(parse("跨度 48m~60mm"), "span"), "missing");
+eq("全范围毫米不能按米接受", status(parse("跨度 48~60mm"), "span"), "missing");
+
 console.log("=== 3. 机型优先级（门座 / 铸造 不能被门式抢走）===");
 eq("门座式", field(parse("门座式起重机，跨度 40 m"), "productType"), "portal");
 eq("铸造", field(parse("铸造起重机，跨度 28 m"), "productType"), "casting");
