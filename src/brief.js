@@ -65,6 +65,8 @@
   /* 在文本里找「关键词 + 数值 + 单位」，返回首个命中与全部命中次数。
    * 支持：跨度 48 m / 跨度：48m / 跨度48米 / 跨度约为 48.0 米 / 跨度 48~60 m */
   function grabNumber(text, keys, unitRe) {
+    // Match the whole unit, never the first m of mm, m² or m/s.
+    unitRe = "(?:" + unitRe + ")(?![A-Za-z0-9²³/／^])";
     var kw = keys.join("|");
     /* 「约为 / 约是 / 为 / 是 / 冒号」都可能有，也可能是两个字，所以用交替而不是单字符类 */
     var re = new RegExp("(?:" + kw + ")\\s*(?:约为|约是|约|为|是|[:：])?\\s*(\\d+(?:\\.\\d+)?)", "g");
@@ -84,7 +86,8 @@
     if (range) {
       var afterRange = after.slice(range[0].length);
       unitOk = new RegExp("^\\s*(?:" + unitRe + ")", "i").test(afterRange) ||
-               new RegExp("(?:" + unitRe + ")", "i").test(range[0]);
+               (new RegExp("(?:" + unitRe + ")", "i").test(range[0]) &&
+                !/^\s*(?:[A-Za-z0-9²³/／^]|毫|厘|米|吨|千克)/.test(afterRange));
     } else {
       unitOk = new RegExp("^\\s*(?:" + unitRe + ")", "i").test(after);
     }
